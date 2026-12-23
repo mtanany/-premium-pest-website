@@ -1,0 +1,99 @@
+Premium Pest Control — Website (Arabic & English)
+==================================================
+
+HOW TO RUN / DEPLOY
+-------------------
+Unzip this file and upload the CONTENTS of the premium-pest-website
+folder directly into public_html on your hosting, keeping the same
+structure. Open index.html (Arabic home) or en/index.html (English).
+sitemap.xml and robots.txt sit in the root ready for search engines;
+every page already carries canonical, hreflang (ar/en) and Open Graph
+tags pointing at https://premiumpestegy.com/.
+
+STRUCTURE
+---------
+index.html                  Arabic home page (entry point)
+ar/                         Arabic pages
+  about.html                About Premium (+ testimonials + team)
+  services.html             All services (the original six) + sectors
+  services/*.html           One page per service (6 services)
+  areas.html                Service areas
+  areas/*.html              Cairo / Al Rehab / Sheikh Zayed / Fifth Settlement
+  licenses.html             Licenses & safety standards (ISO 22000 / NFSA)
+  tips.html                 Expert advice articles
+  contact.html              Contact + free inspection form (WhatsApp)
+                            + Google Map embed (6th of October City,
+                            same location as the original site)
+  terms.html                Terms & conditions
+  warranty.html             Warranty & follow-up policy
+  privacy.html              Privacy policy
+en/                         English mirror of every page above
+  index.html                English home page
+sitemap.xml                 All ar/en URLs with hreflang alternates
+robots.txt                  Allow all + sitemap location
+assets/
+  css/style.css             All styles (RTL + LTR), no inline styles
+  js/main.js                Menu, counters, contact form
+  images/                   Logo and all photos
+  images/clients/           Client logo images (home page logo wall)
+
+WORDPRESS CONVERSION MAP
+------------------------
+Every page shares identical header/footer markup and semantic HTML5
+landmarks (header/nav/main/article/section/footer), one shared CSS
+file and one shared JS file, so the split into a theme is mechanical:
+
+  header markup (all pages)      -> header.php
+  footer markup (all pages)      -> footer.php
+  index.html + en/index.html     -> front-page.php
+  ar/services/*.html, en/...     -> single-service.php
+                                    (custom post type: service)
+  ar/areas/*.html, en/areas/*    -> single-area.php
+                                    (custom post type: area) or page template
+  services.html / areas.html     -> archive-service.php / archive-area.php
+                                    (or page templates listing the CPT)
+  about, licenses, tips, contact,
+  terms, warranty, privacy       -> page.php (generic page template)
+  assets/css/style.css           -> style.css (enqueue in functions.php)
+  assets/js/main.js              -> assets/js/main.js (enqueue, footer)
+  assets/images/*                -> theme assets / Media Library
+
+Suggested menus (Appearance > Menus):
+  Primary menu: Home, About, Services (dropdown = the 6 services),
+                Expert Advice, Contact Us + language switcher item.
+  Footer menu:  Home, About, Services, Expert Advice, Privacy Policy,
+                Warranty, Terms, Contact Us.
+
+Suggested widget areas:
+  footer-1 (about text + logo), footer-2 (pages menu),
+  footer-3 (services menu), footer-4 (contact info + social).
+
+Suggested custom fields (e.g. ACF) for editable sections:
+  Hero:        hero_title, hero_text, hero_image, hero_cta_label
+  Services:    service card = post title + excerpt + featured image;
+               single service body = post content blocks
+  Stats:       stat_1..4 value + label (450 / 3520 / 35256 / 15)
+  Why Premium: repeater (title + text) + trust chips repeater
+  Testimonials: repeater (quote + author) or a testimonial CPT
+  Clients:     repeater (logo image + name) — images/clients/*.webp
+  Team:        repeater (name + role + photo)
+  Sectors:     repeater (title + bullet list) on the services page
+  FAQ section: repeater (question + answer) on the home page
+  Contact:     phone, whatsapp, email, working_hours, facebook,
+               instagram, map_embed_url (Google Maps embed for
+               6th of October City) (Theme Options / Customizer)
+
+Multilingual (ar/en):
+  The ar/ and en/ trees are 1:1 mirrors, matching a Polylang or WPML
+  setup: Arabic = default language at /, English under /en/. Create
+  each page/post in Arabic, add its English translation, and let the
+  plugin generate hreflang + sitemap entries (the static sitemap.xml
+  here shows the exact URL pairs to reproduce). Keep RTL for Arabic
+  (dir=rtl) and LTR for English; style.css already handles both via
+  logical properties (inset-inline-start etc.).
+
+CONTACT
+-------
+Phone / WhatsApp: 01023583880
+Email: info@premiumpestegy.com
+Website: premiumpestegy.com
