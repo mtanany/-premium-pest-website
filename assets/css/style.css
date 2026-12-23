@@ -666,13 +666,16 @@
   details[open] summary .pm::before{transform:translate(-50%,-50%) rotate(45deg)}
   details[open] summary .pm::after{transform:translate(-50%,-50%) rotate(135deg)}
   details .ans{padding:0 24px 22px;color:var(--muted)}
+  .ans-wrap{overflow:hidden}
 
   /* homepage faq: a sticky "question desk" — the heading, a ghost
      question mark and a live meter (01 / 06 + progress track) stay in
      view while the numbered questions open one at a time with a smooth
      height glide, echoing the why rail and services cards. Copy
      unchanged; native details keep it working without JS. */
-  .faq-sec{position:relative;overflow:hidden;padding:96px 0}
+  /* overflow:clip (not hidden) so the sticky heading + counter can
+     actually stick while the questions scroll past */
+  .faq-sec{position:relative;overflow:hidden;overflow:clip;padding:96px 0}
   .faq-sec::before{content:"";position:absolute;inset:0;pointer-events:none;
     background-image:radial-gradient(rgba(21,24,29,.05) 1px,transparent 1.4px);background-size:22px 22px;
     -webkit-mask-image:radial-gradient(70% 60% at 50% 42%,#000 20%,transparent 100%);
@@ -691,7 +694,9 @@
   [dir="ltr"] .faq-rule::after{background:linear-gradient(to right,rgba(230,51,41,.35),transparent)}
   .faq-meter{display:flex;align-items:center;gap:18px;margin-top:34px}
   .faq-count{font-family:"Cairo";font-weight:800;color:#b9c1cc;font-size:1.05rem;white-space:nowrap}
-  .faq-count b{color:var(--red);font-size:1.7rem;font-weight:900}
+  .faq-count b{color:var(--red);font-size:1.7rem;font-weight:900;display:inline-block}
+  @keyframes faq-count-pop{from{transform:translateY(7px);opacity:.15}to{transform:none;opacity:1}}
+  .faq-count b.pop{animation:faq-count-pop .35s cubic-bezier(.22,.8,.3,1)}
   .faq-track{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
   .faq-track i{display:block;height:100%;width:var(--faq-progress,16.66%);border-radius:4px;
     background:linear-gradient(90deg,#ff5a50,var(--red));transition:width .55s cubic-bezier(.22,.8,.3,1)}
@@ -742,7 +747,7 @@
     .faq-sec details .ans{padding:0 16px 20px;padding-inline-start:16px;font-size:.99rem}
   }
   @media (prefers-reduced-motion:reduce){
-    .faq-sec.in .faq-head,.faq-sec.in .faq-item{animation:none}
+    .faq-sec.in .faq-head,.faq-sec.in .faq-item,.faq-count b.pop{animation:none}
     .faq-sec details.faq-item,.faq-n,.faq-track i,summary .pm,summary .pm::before,summary .pm::after{transition:none}
     .faq-sec details.faq-item:hover{transform:none}
   }

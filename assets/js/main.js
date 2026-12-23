@@ -294,7 +294,8 @@
 (function initFaqAccred() {
   var faq = document.querySelector(".faq-sec");
   var accred = document.querySelector(".accred");
-  if (!faq && !accred) return;
+  var svcGroups = Array.prototype.slice.call(document.querySelectorAll(".svc-sec"));
+  if (!faq && !accred && !svcGroups.length) return;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var fine = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   [faq, accred].forEach(function (sec) {
@@ -327,79 +328,112 @@
     window.addEventListener("resize", check);
     check();
   });
-  if (faq) {
-    var items = Array.prototype.slice.call(faq.querySelectorAll(".faq-item"));
-    var count = faq.querySelector(".faq-count b");
-    var fill = faq.querySelector(".faq-track i");
-    function paintMeter(i) {
-      if (count) count.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
-      if (fill) __tunnel.setStyle(fill, "--faq-progress", ((i + 1) / items.length * 100).toFixed(2) + "%");
-    }
-    function animateWrap(wrap, from, to, done) {
-      if (reduce || !wrap.animate) {
-        done();
+  function initGroup(items, onOpen) {
+    if (!items.length) return;
+    items.forEach(function (item) {
+      var wrap = item.querySelector(".ans-wrap");
+      if (!wrap) {
+        var ans = item.querySelector(".ans");
+        if (ans) {
+          wrap = document.createElement("div");
+          wrap.className = "ans-wrap";
+          ans.parentNode.insertBefore(wrap, ans);
+          wrap.appendChild(ans);
+        }
+      }
+      item._wrap = wrap;
+      item._logicalOpen = !!item.open;
+    });
+    var seenOpen = false;
+    items.forEach(function (item) {
+      if (item._logicalOpen && seenOpen) {
+        item._logicalOpen = false;
+        item.open = false;
+      } else if (item._logicalOpen) seenOpen = true;
+    });
+    function setItem(item, open) {
+      item._logicalOpen = open;
+      var wrap = item._wrap;
+      if (!wrap) {
+        item.open = open;
         return;
       }
-      __tunnel.setStyle(wrap, "height", from + "px");
+      var current = item.open ? wrap.getBoundingClientRect().height : 0;
+      if (item._anim) {
+        item._anim.onfinish = null;
+        item._anim.oncancel = null;
+        item._anim.cancel();
+        item._anim = null;
+      }
+      if (open) item.open = true;
+      var target = open ? wrap.scrollHeight : 0;
+      if (reduce || !wrap.animate || Math.abs(current - target) < 1) {
+        item.open = open;
+        __tunnel.setStyle(wrap, "height", "");
+        return;
+      }
+      __tunnel.setStyle(wrap, "height", current + "px");
       var anim = wrap.animate([{
-        height: from + "px",
-        opacity: from === 0 ? 0 : 1
+        height: current + "px"
       }, {
-        height: to + "px",
-        opacity: to === 0 ? 0 : 1
+        height: target + "px"
       }], {
         duration: 380,
         easing: "cubic-bezier(.22,.8,.3,1)"
       });
+      item._anim = anim;
       anim.onfinish = function () {
+        item._anim = null;
         __tunnel.setStyle(wrap, "height", "");
-        done();
+        item.open = item._logicalOpen;
       };
       anim.oncancel = function () {
-        __tunnel.setStyle(wrap, "height", "");
-        done();
+        item._anim = null;
       };
-    }
-    function closeItem(item) {
-      if (!item.open || item.dataset.animating) return;
-      var wrap = item.querySelector(".ans-wrap");
-      if (!wrap) {
-        item.open = false;
-        return;
-      }
-      item.dataset.animating = "1";
-      animateWrap(wrap, wrap.scrollHeight, 0, function () {
-        item.open = false;
-        delete item.dataset.animating;
-      });
-    }
-    function openItem(item, i) {
-      items.forEach(function (other) {
-        if (other !== item) closeItem(other);
-      });
-      paintMeter(i);
-      var wrap = item.querySelector(".ans-wrap");
-      item.open = true;
-      if (!wrap) return;
-      item.dataset.animating = "1";
-      animateWrap(wrap, 0, wrap.scrollHeight, function () {
-        delete item.dataset.animating;
-      });
     }
     items.forEach(function (item, i) {
       var summary = item.querySelector("summary");
       if (!summary) return;
       summary.addEventListener("click", function (e) {
         e.preventDefault();
-        if (item.dataset.animating) return;
-        if (item.open) closeItem(item);else openItem(item, i);
+        var willOpen = !item._logicalOpen;
+        items.forEach(function (other) {
+          if (other !== item && other._logicalOpen) setItem(other, false);
+        });
+        setItem(item, willOpen);
+        if (onOpen) onOpen(willOpen ? i : -1);
       });
     });
-    var openIndex = items.findIndex(function (item) {
-      return item.open;
-    });
-    paintMeter(openIndex < 0 ? 0 : openIndex);
+    if (onOpen) {
+      var openIndex = -1;
+      items.forEach(function (item, i) {
+        if (item._logicalOpen) openIndex = i;
+      });
+      onOpen(openIndex);
+    }
   }
+  if (faq) {
+    var faqItems = Array.prototype.slice.call(faq.querySelectorAll(".faq-item"));
+    var count = faq.querySelector(".faq-count b");
+    var fill = faq.querySelector(".faq-track i");
+    initGroup(faqItems, function (i) {
+      if (count) {
+        var label = i < 0 ? "00" : (i + 1 < 10 ? "0" : "") + (i + 1);
+        if (count.textContent !== label) {
+          count.textContent = label;
+          if (!reduce) {
+            count.classList.remove("pop");
+            void count.offsetWidth;
+            count.classList.add("pop");
+          }
+        }
+      }
+      if (fill) __tunnel.setStyle(fill, "--faq-progress", (i < 0 ? 0 : (i + 1) / faqItems.length * 100).toFixed(2) + "%");
+    });
+  }
+  svcGroups.forEach(function (sec) {
+    initGroup(Array.prototype.slice.call(sec.querySelectorAll("details")), null);
+  });
   if (accred) {
     var panel = accred.querySelector(".accred-panel");
     var certBtn = accred.querySelector(".cert-btn");
