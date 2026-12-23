@@ -36,6 +36,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/contact.html" />
   </url>
   <url>
+    <loc>https://premiumpestegy.com/ar/faqs.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/faqs.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/faqs.html" />
+  </url>
+  <url>
     <loc>https://premiumpestegy.com/ar/terms.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/terms.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/terms.html" />
@@ -69,6 +74,11 @@
     <loc>https://premiumpestegy.com/ar/services/ants.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/services/ants.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/services/ants.html" />
+  </url>
+  <url>
+    <loc>https://premiumpestegy.com/ar/services/termites.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/services/termites.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/services/termites.html" />
   </url>
   <url>
     <loc>https://premiumpestegy.com/ar/services/flies.html</loc>
@@ -136,6 +146,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/contact.html" />
   </url>
   <url>
+    <loc>https://premiumpestegy.com/en/faqs.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/faqs.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/faqs.html" />
+  </url>
+  <url>
     <loc>https://premiumpestegy.com/en/terms.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/terms.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/terms.html" />
@@ -169,6 +184,11 @@
     <loc>https://premiumpestegy.com/en/services/ants.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/services/ants.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/services/ants.html" />
+  </url>
+  <url>
+    <loc>https://premiumpestegy.com/en/services/termites.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/services/termites.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/services/termites.html" />
   </url>
   <url>
     <loc>https://premiumpestegy.com/en/services/flies.html</loc>

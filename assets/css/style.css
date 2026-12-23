@@ -347,6 +347,16 @@
   .services-sec.in .svc-home:nth-child(4){animation-delay:.24s}
   .services-sec.in .svc-home:nth-child(5){animation-delay:.32s}
   .services-sec.in .svc-home:nth-child(6){animation-delay:.4s}
+  /* seven services: the last card centers under the 3-column rows
+     (home + area grids alike); at 2 columns it spans and centers */
+  .services-grid>.svc:last-child:nth-child(7){grid-column:2}
+  .services-sec.in .svc-home:nth-child(7){animation-delay:.48s}
+  @media (max-width:1080px){
+    .services-grid>.svc:last-child:nth-child(7){grid-column:1/-1;width:min(100%,560px);justify-self:center}
+  }
+  @media (max-width:560px){
+    .services-grid>.svc:last-child:nth-child(7){grid-column:auto;width:auto}
+  }
   @media (max-width:1080px){
     .services-sec .svc-home .ph{height:212px}
   }
@@ -715,6 +725,7 @@
   .faq-sec.in .faq-item:nth-child(4){animation-delay:.21s}
   .faq-sec.in .faq-item:nth-child(5){animation-delay:.28s}
   .faq-sec.in .faq-item:nth-child(6){animation-delay:.35s}
+  .faq-sec.in .faq-item:nth-child(n+7){animation-delay:.42s}
   @media (max-width:900px){
     .faq-sec{padding:68px 0}
     .faq-layout{grid-template-columns:1fr;gap:34px}
@@ -1457,7 +1468,7 @@
   .prose.lead-block{margin-bottom:52px}
   .prose.flush{margin:0}
   .center-note{text-align:center;color:var(--muted);margin-top:36px}
-  .center-cta{text-align:center;margin-top:44px}
+  .center-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:44px}
   .btn.full{width:100%}
   .zip-actions{margin-top:24px}
   footer.site h3.spaced{margin-top:18px}

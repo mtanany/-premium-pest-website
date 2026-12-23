@@ -15,12 +15,13 @@ STRUCTURE
 index.html                  Arabic home page (entry point)
 ar/                         Arabic pages
   about.html                About Premium (+ testimonials + team)
-  services.html             All services (the original six) + sectors
-  services/*.html           One page per service (6 services)
+  services.html             All services (the original seven) + sectors
+  services/*.html           One page per service (7 services)
   areas.html                Service areas
   areas/*.html              Cairo / Al Rehab / Sheikh Zayed / Fifth Settlement
   licenses.html             Licenses & safety standards (ISO 22000 / NFSA)
   tips.html                 Expert advice articles
+  faqs.html                 Frequently asked questions (footer link only)
   contact.html              Contact + free inspection form (WhatsApp)
                             + Google Map embed (6th of October City,
                             same location as the original site)
@@ -52,16 +53,16 @@ file and one shared JS file, so the split into a theme is mechanical:
                                     (custom post type: area) or page template
   services.html / areas.html     -> archive-service.php / archive-area.php
                                     (or page templates listing the CPT)
-  about, licenses, tips, contact,
+  about, licenses, tips, contact, faqs,
   terms, warranty, privacy       -> page.php (generic page template)
   assets/css/style.css           -> style.css (enqueue in functions.php)
   assets/js/main.js              -> assets/js/main.js (enqueue, footer)
   assets/images/*                -> theme assets / Media Library
 
 Suggested menus (Appearance > Menus):
-  Primary menu: Home, About, Services (dropdown = the 6 services),
+  Primary menu: Home, About, Services (dropdown = the 7 services),
                 Expert Advice, Contact Us + language switcher item.
-  Footer menu:  Home, About, Services, Expert Advice, Privacy Policy,
+  Footer menu:  Home, About, Services, Expert Advice, FAQs, Privacy Policy,
                 Warranty, Terms, Contact Us.
 
 Suggested widget areas:
