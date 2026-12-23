@@ -7,7 +7,12 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  /* no reserved space below the page: the mobile float dock slides away
+     over the footer, so nothing needs clearance after it — the safe-area
+     / shell clearance lives inside the dark footer instead (see
+     footer.site padding), keeping the page ending on the footer itself
+     with no white strip underneath */
+  body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.75}
   h1,h2,h3{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
   p{margin:0}
   a{color:inherit;text-decoration:none}
@@ -1005,7 +1010,8 @@
      dot-marker link lists with the current page marked, glass contact
      chips, staggered reveal on scroll and a back-to-top button.
      Copy, links and numbers unchanged. */
-  footer.site{position:relative;overflow:hidden;color:#c7ced8;padding:80px 0 34px;
+  footer.site{position:relative;overflow:hidden;color:#c7ced8;
+    padding:80px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
     background:linear-gradient(140deg,#1d222b,#12151a 58%,#171b22)}
   footer.site::before{content:"";position:absolute;inset:0;pointer-events:none;
     background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px);background-size:22px 22px;
@@ -1019,8 +1025,8 @@
   footer.site .corner{position:absolute;width:24px;height:24px;border:0 solid rgba(230,51,41,.7);z-index:3;pointer-events:none}
   footer.site .c-tl{top:14px;left:14px;border-top-width:2px;border-left-width:2px;border-top-left-radius:16px}
   footer.site .c-tr{top:14px;right:14px;border-top-width:2px;border-right-width:2px;border-top-right-radius:16px}
-  footer.site .c-bl{bottom:14px;left:14px;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:16px}
-  footer.site .c-br{bottom:14px;right:14px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:16px}
+  footer.site .c-bl{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:14px;border-bottom-width:2px;border-left-width:2px;border-bottom-left-radius:16px}
+  footer.site .c-br{bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));right:14px;border-bottom-width:2px;border-right-width:2px;border-bottom-right-radius:16px}
   .foot-mark{position:absolute;bottom:-76px;inset-inline-end:-44px;height:350px;width:auto;
     filter:brightness(0) invert(1);opacity:.05;pointer-events:none}
   footer.site .wrap{position:relative;z-index:2}
@@ -1092,12 +1098,12 @@
   footer.site.in .foot-grid>*:nth-child(4){animation-delay:.24s}
   footer.site.in .foot-bottom{animation-delay:.32s}
   @media (max-width:560px){
-    footer.site{padding:62px 0 30px}
+    footer.site{padding:62px 0 calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     footer.site .corner{width:20px;height:20px}
     footer.site .c-tl{top:10px;left:10px}
     footer.site .c-tr{top:10px;right:10px}
-    footer.site .c-bl{bottom:10px;left:10px}
-    footer.site .c-br{bottom:10px;right:10px}
+    footer.site .c-bl{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    footer.site .c-br{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .foot-mark{height:230px;bottom:-52px;inset-inline-end:-34px}
     footer.site .flogo{height:84px}
     /* two-column tap chips: selectors carry footer.site so they outrank
@@ -1278,7 +1284,6 @@
     .band-grid{grid-template-columns:1fr;gap:36px}
     .float-bar{display:flex}
     .wa-float{display:none}
-    body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .brand span{display:none}
     .zip-band{padding:32px 24px}
   }
