@@ -1,5 +1,4 @@
-/* Premium Pest website export 20261224-161416 — identical to the preview stylesheet. */
-
+/* Premium Pest website export 20261224-162116 — identical to the preview stylesheet. */
   :root{
     --ink:#15181d; --ink-2:#1e232b; --red:#e63329; --red-dark:#c2241c;
     --paper:#ffffff; --mist:#f4f5f7; --line:#e6e8ec; --muted:#5b6470;
@@ -49,7 +48,7 @@
   .brand b{font-family:"Cairo";font-size:1.05rem;line-height:1.25;display:block}
   .brand span{font-size:.78rem;color:var(--muted);display:block;line-height:1.3}
   nav.main{position:relative;display:flex;align-items:center;gap:4px;margin-inline-start:auto;font-weight:600;font-size:.97rem}
-  nav.main>a,nav.main .nav-item>a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;white-space:nowrap;transition:color .25s}
+  nav.main>a,nav.main .nav-row>a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;white-space:nowrap;transition:color .25s}
   nav.main a:hover{color:var(--red)}
   nav.main a.active{color:var(--red);font-weight:800}
   nav.main a.active::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--red);transform:translateX(-50%)}
@@ -58,8 +57,13 @@
     transition:left .38s cubic-bezier(.22,.8,.3,1),width .38s cubic-bezier(.22,.8,.3,1),opacity .25s}
   nav.main.has-indicator .nav-indicator{opacity:1}
   nav.main .chev{width:15px;height:15px;flex-shrink:0;transition:transform .3s}
-  .nav-item:hover .chev,.nav-item:focus-within .chev{transform:rotate(180deg)}
+  .nav-item:hover .nav-row>a .chev,.nav-item:focus-within .nav-row>a .chev{transform:rotate(180deg)}
   nav.main .nav-cta{display:none}
+  /* services row/submenu wrappers + chevron toggle exist for the mobile
+     accordion; on desktop they are transparent so the hover dropdown,
+     indicator and layout render exactly as before */
+  .nav-row,.sub-wrap{display:contents}
+  .sub-toggle{display:none}
   .head-cta{display:flex;align-items:center;gap:10px;flex-shrink:0}
   .lang-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:rgba(255,255,255,.6);border-radius:999px;padding:8px 16px;font-family:"Cairo";font-weight:800;font-size:.92rem;min-height:44px;transition:border-color .25s,color .25s,background .25s}
   .lang-btn:hover{border-color:var(--red);color:var(--red);background:#fdeceb}
@@ -82,9 +86,9 @@
     .lang-btn{padding:8px 12px}
   }
   @media (prefers-reduced-motion:reduce){
-    header.site-header,nav.main.open,nav.main.open>*{animation:none}
+    header.site-header{animation:none}
     .brand:hover img,.lang-btn:hover svg{transform:none}
-    .burger,.burger svg g{transition:none}
+    .burger,.burger svg g,nav.main,.sub-wrap,.sub-toggle svg{transition:none}
   }
   .btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:"Cairo";font-weight:800;border-radius:999px;padding:13px 26px;font-size:1rem;border:2px solid transparent;transition:transform .2s,background .2s,color .2s;min-height:50px}
   .btn svg{width:20px;height:20px;flex-shrink:0}
@@ -1276,21 +1280,24 @@
     .cards{grid-template-columns:repeat(2,1fr)}
     .steps{grid-template-columns:repeat(2,1fr)}
     .step::after{display:none}
-    nav.main{display:none;position:absolute;top:calc(100% + 10px);inset-inline:12px;margin:0;
-      background:#fff;
+    /* one calm fade/slide for the whole panel, identical in reverse on
+       close (display transitions discretely at the end of the exit;
+       older browsers simply show/hide it). No child is staggered or
+       scaled — the old per-item rise made the tall services block and
+       everything under it shuffle at different times. Overscroll
+       containment + the body scroll lock in initHeader keep the page
+       (and the shrinking sticky bar the panel hangs from) still. */
+    nav.main{position:absolute;top:calc(100% + 10px);inset-inline:12px;margin:0;
+      background:#fff;display:none;
       flex-direction:column;align-items:stretch;gap:2px;padding:14px;
       border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px rgba(21,24,29,.18);
-      max-height:calc(100dvh - 104px);overflow-y:auto}
-    nav.main.open{display:flex;animation:menu-in .35s cubic-bezier(.22,.8,.3,1) both}
-    @keyframes menu-in{from{opacity:0;transform:translateY(-10px) scale(.99)}to{opacity:1;transform:none}}
-    nav.main.open>*{animation:menu-item .45s cubic-bezier(.22,.8,.3,1) both}
-    nav.main.open>*:nth-child(2){animation-delay:.04s}
-    nav.main.open>*:nth-child(3){animation-delay:.08s}
-    nav.main.open>*:nth-child(4){animation-delay:.12s}
-    nav.main.open>*:nth-child(5){animation-delay:.16s}
-    nav.main.open>*:nth-child(7){animation-delay:.2s}
-    @keyframes menu-item{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-    nav.main>a,nav.main .nav-item>a{padding:14px 16px;border-radius:14px;font-size:1.05rem;font-weight:700;min-height:52px}
+      max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior:contain;
+      opacity:0;pointer-events:none;transform:translateY(-8px);
+      transition:opacity .26s ease,transform .32s cubic-bezier(.22,.8,.3,1),display .32s allow-discrete}
+    nav.main.open{display:flex;opacity:1;pointer-events:auto;transform:none}
+    @starting-style{nav.main.open{opacity:0;transform:translateY(-8px)}}
+    html.menu-lock{overflow:hidden}
+    nav.main>a,nav.main .nav-row>a{padding:14px 16px;border-radius:14px;font-size:1.05rem;font-weight:700;min-height:52px}
     nav.main a.active{background:#fdeceb}
     nav.main a.active::after{bottom:auto;top:50%;left:auto;inset-inline-end:16px;transform:translateY(-50%)}
     nav.main .chev{display:none}
@@ -1503,9 +1510,32 @@
   @media (max-width:1080px){
     nav.main .nav-item{flex-direction:column;align-items:stretch}
     nav.main .nav-item::after{display:none}
+    /* services row: the label keeps linking to the services page and
+       the chevron button beside it folds the submenu */
+    nav.main .nav-row{display:flex;align-items:stretch;gap:6px}
+    nav.main .nav-row>a{flex:1}
+    nav.main .sub-toggle{display:grid;place-items:center;width:52px;min-height:52px;padding:0;
+      border:1px solid var(--line);border-radius:14px;background:var(--mist);color:var(--ink);
+      -webkit-appearance:none;appearance:none;transition:background .25s,color .25s,border-color .25s}
+    nav.main .sub-toggle svg{display:block;width:20px;height:20px;transition:transform .32s cubic-bezier(.22,.8,.3,1)}
+    nav.main .nav-item.sub-open .sub-toggle svg{transform:rotate(180deg)}
+    nav.main .nav-row>a.active+.sub-toggle{background:#fdeceb;border-color:#f3c4c1;color:var(--red)}
+    /* accordion: the wrapper's grid row animates 0fr<->1fr in flow, so
+       the links below glide down/up with it instead of jumping. The
+       hover/focus rules are restated here because the desktop dropdown
+       rule (.nav-item:hover/:focus-within .submenu, translate(-50%,0))
+       outranks the plain mobile override — on touch, tapping the
+       services row or a submenu chip applied that -50% shift and the
+       whole submenu slid sideways half its width. */
+    nav.main .sub-wrap{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;margin:0;
+      transition:grid-template-rows .38s cubic-bezier(.22,.8,.3,1),margin .38s cubic-bezier(.22,.8,.3,1),opacity .28s ease,visibility 0s linear .38s}
+    nav.main .nav-item.sub-open .sub-wrap{grid-template-rows:1fr;opacity:1;visibility:visible;margin:2px 0 10px;
+      transition:grid-template-rows .38s cubic-bezier(.22,.8,.3,1),margin .38s cubic-bezier(.22,.8,.3,1),opacity .28s ease,visibility 0s}
     nav.main .submenu{position:static;transform:none;opacity:1;visibility:visible;pointer-events:auto;
-      border:0;box-shadow:none;background:none;backdrop-filter:none;
-      padding:2px 6px 10px;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+      border:0;box-shadow:none;background:none;backdrop-filter:none;transition:none;
+      padding:0 6px;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+      overflow:hidden;min-height:0}
+    nav.main .nav-item:hover .submenu,nav.main .nav-item:focus-within .submenu{transform:none}
     nav.main .submenu a{background:var(--mist);border:1px solid var(--line);border-radius:12px;
       padding:11px 13px;color:var(--ink);font-size:.94rem;white-space:normal;min-height:48px}
     nav.main .submenu a:hover{padding-inline-start:13px}

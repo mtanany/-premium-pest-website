@@ -1,21 +1,34 @@
-// Premium Pest website export 20261224-161416 — identical to the preview behavior (exclusive FAQ accordion + live counter on every page).
+// Premium Pest website export 20261224-162116 — identical to the preview behavior (exclusive FAQ accordion + live counter on every page).
 "use strict";
 var __tunnel={setStyle:function(el,prop,val){if(prop.indexOf("--")===0)el.style.setProperty(prop,val);else el.style[prop]=val;},setAttr:function(el,name,val){el.setAttribute(name,val);}};
 (function initHeader(){
   var header=document.querySelector("header.site-header");
   if(!header) return;
+  document.documentElement.classList.remove("menu-lock");
   var burger=document.getElementById("burger"), nav=document.getElementById("mainNav");
   function closeMenu(){
     if(nav) nav.classList.remove("open");
     header.classList.remove("menu-open");
+    document.documentElement.classList.remove("menu-lock");
     if(burger) burger.setAttribute("aria-expanded","false");
   }
   if(burger&&nav){
     burger.addEventListener("click",function(){
       var open=nav.classList.toggle("open");
       header.classList.toggle("menu-open",open);
+      /* lock page scroll while the panel is open (mobile widths only,
+         see the CSS) so the sticky bar cannot shrink and drag the
+         panel up mid-gesture */
+      document.documentElement.classList.toggle("menu-lock",open);
       burger.setAttribute("aria-expanded",open?"true":"false");
     });
+    var subToggle=nav.querySelector(".sub-toggle"), navItem=nav.querySelector(".nav-item");
+    if(subToggle&&navItem){
+      subToggle.addEventListener("click",function(){
+        var open=navItem.classList.toggle("sub-open");
+        subToggle.setAttribute("aria-expanded",open?"true":"false");
+      });
+    }
     nav.addEventListener("click",function(e){
       if(e.target.closest&&e.target.closest("a")) closeMenu();
     });
@@ -45,7 +58,7 @@ var __tunnel={setStyle:function(el,prop,val){if(prop.indexOf("--")===0)el.style.
   if(!nav) return;
   var ind=nav.querySelector(".nav-indicator");
   if(!ind) return;
-  var links=nav.querySelectorAll(":scope > a:not(.nav-cta), :scope > .nav-item > a");
+  var links=nav.querySelectorAll(":scope > a:not(.nav-cta), :scope > .nav-item > .nav-row > a");
   var active=nav.querySelector("a.active");
   function move(el){
     if(!el||window.innerWidth<=1080){ nav.classList.remove("has-indicator"); return; }
