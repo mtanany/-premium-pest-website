@@ -1,4 +1,4 @@
-/* Premium Pest website export 20261224-150121 — identical to the preview stylesheet. */
+/* Premium Pest website export 20261224-170634 — identical to the preview stylesheet. */
 
   :root{
     --ink:#15181d; --ink-2:#1e232b; --red:#e63329; --red-dark:#c2241c;
@@ -925,11 +925,12 @@
   }
 
   /* single article template (single.php in the theme): dark hero with
-     breadcrumb + category/date meta + H1, a 16:9 featured image, a
-     comfortable reading column, a dark inspection CTA panel and the
-     related-posts row reusing .post-card. Classes map 1:1 onto the
-     WordPress template parts (the_title / the_post_thumbnail /
-     the_content). */
+     breadcrumb + category/date meta + H1, then the article grid — a
+     16:9 featured image atop the reading column (never stretched
+     across the sidebar) with the sidebar starting beside it, tops
+     aligned — a dark inspection CTA panel and the related-posts row
+     reusing .post-card. Classes map 1:1 onto the WordPress template
+     parts (the_title / the_post_thumbnail / the_content). */
   .article-hero .article-head{max-width:880px}
   .article-hero .crumbs b{font-weight:600}
   .article__meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:20px}
@@ -941,21 +942,27 @@
   .article__date svg{width:18px;height:18px;color:#ff8a83}
   .article-hero h1{max-width:24em}
   .article-sec{padding-top:56px}
-  .article__thumb{margin:0 0 52px;aspect-ratio:16/9;max-height:560px;border-radius:24px;
+  /* featured image: tops the content column at that column's width,
+     so the sidebar beside it starts at the same level */
+  .article__thumb{margin:0;aspect-ratio:16/9;border-radius:24px;
     overflow:hidden;background:var(--mist);box-shadow:var(--shadow)}
   .article__thumb img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
-  /* reading layout: content column + sidebar (table of contents and
-     the expert CTA card). Grid columns follow the writing direction,
-     so in Arabic the content sits on the right and the sidebar on
-     the left, and English mirrors it (sidebar on the right) with no
-     extra rules. The sidebar sticks while the article scrolls and
-     never scrolls inside itself: when it is taller than the viewport
-     (a long contents list plus the expert card), initArticle sets
-     --sidebar-top negative so the sidebar travels with the page
-     until the expert card is fully in view, then sticks there. */
-  .article__layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:52px;align-items:start;
-    grid-template-areas:"content sidebar"}
-  .article__content{grid-area:content;max-width:780px;font-size:1.08rem;line-height:1.95;color:#333a44}
+  /* reading layout: content column (featured image, then the article
+     body) + sidebar (table of contents and the expert CTA card),
+     both starting on the same top line. Grid columns follow the
+     writing direction, so in Arabic the content sits on the right
+     and the sidebar on the left, and English mirrors it (sidebar on
+     the right) with no extra rules. The sidebar sticks while the
+     article scrolls and never scrolls inside itself: when it is
+     taller than the viewport (a long contents list plus the expert
+     card), initArticle sets --sidebar-top negative so the sidebar
+     travels with the page until the expert card is fully in view,
+     then sticks there. */
+  .article__layout{display:grid;grid-template-columns:minmax(0,780px) 320px;gap:52px;
+    justify-content:space-between;align-items:start;
+    grid-template-areas:"main sidebar"}
+  .article__main{grid-area:main;display:grid;gap:44px;align-content:start;min-width:0}
+  .article__content{font-size:1.08rem;line-height:1.95;color:#333a44}
   .article__sidebar{grid-area:sidebar;position:sticky;top:var(--sidebar-top,96px);
     display:grid;gap:16px;align-self:start}
   /* table of contents: generated from the article H2s (in the theme,
@@ -1043,21 +1050,23 @@
   .article__cta p{color:#c7ced8;max-width:44em;margin-bottom:12px}
   .article__cta .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
   .related-sec .sec-head{margin-bottom:44px}
-  /* phones/tablets: one column — contents (collapsible, closed by
-     default via JS) above the article, expert card compact below it;
-     the sidebar wrapper dissolves so its cards join the layout grid */
+  /* phones/tablets: one column — featured image full width, then the
+     contents (collapsible, closed by default via JS), the article,
+     and the expert card compact below it; the main and sidebar
+     wrappers dissolve so their parts join the layout grid in order */
   @media (max-width:1020px){
     .article__layout{grid-template-columns:minmax(0,1fr);gap:30px;
-      grid-template-areas:"toc" "content" "expert"}
-    .article__sidebar{display:contents}
+      grid-template-areas:"thumb" "toc" "content" "expert"}
+    .article__main,.article__sidebar{display:contents}
+    .article__thumb{grid-area:thumb}
     .article__toc{grid-area:toc}
+    .article__content{grid-area:content}
     .article__expert{grid-area:expert}
-    .article__content{max-width:none}
     .article__expert .links{grid-template-columns:1fr 1fr}
   }
   @media (max-width:820px){
     .article-sec{padding-top:40px}
-    .article__thumb{margin-bottom:40px;border-radius:18px}
+    .article__thumb{border-radius:18px}
     .article__cta{padding:32px 24px;border-radius:22px}
     /* comparison table reflows into stacked rows — no sideways scroll */
     .article__content table,.article__content tbody,.article__content tr,.article__content td{display:block;width:100%}
@@ -1073,7 +1082,6 @@
   @media (max-width:560px){
     .article__content{font-size:1.04rem}
     .article__cta .links .btn{flex:1 1 100%}
-    .article__thumb{margin-bottom:36px}
     .article__expert{padding:22px 20px}
     .article__expert .links{grid-template-columns:1fr}
     .article__inline-cta{padding:22px 20px;margin:32px 0}

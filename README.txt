@@ -1,7 +1,7 @@
 Premium Pest Control — Website (Arabic & English)
 ==================================================
-Export version: 20261224-150121 (download date and time)
-Every page loads style.css and main.js with ?v=20261224-150121 so browsers
+Export version: 20261224-170634 (download date and time)
+Every page loads style.css and main.js with ?v=20261224-170634 so browsers
 and hosting caches always fetch this export's files, never an older
 copy saved under the same name. If the site still looks like an older
 version, check that the ZIP file name ends with this same stamp.
@@ -96,8 +96,11 @@ file and one shared JS file, so the split into a theme is mechanical:
                                     articles' original URLs are
                                     preserved in url-map.txt. The
                                     article layout (.article__layout)
-                                    pairs the content column with a
+                                    puts the featured image atop the
+                                    content column (.article__main)
+                                    at that column's width, with a
                                     sticky sidebar (.article__sidebar)
+                                    starting beside it, tops aligned
                                     — on the left in Arabic, mirrored
                                     in English, and never scrolling
                                     inside itself: when it is taller
@@ -119,7 +122,8 @@ file and one shared JS file, so the split into a theme is mechanical:
                                     inside the article body after the
                                     second section, before the dark
                                     closing CTA panel (.article__cta).
-                                    On phones the contents collapses
+                                    On phones the featured image runs
+                                    full width, the contents collapses
                                     above the article and the expert
                                     card moves below it.
   about, licenses, contact, faqs,
