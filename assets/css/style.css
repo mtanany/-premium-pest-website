@@ -1,5 +1,4 @@
-/* Premium Pest website export 20261224-160039 — identical to the preview stylesheet. */
-
+/* Premium Pest website export 20261224-160707 — identical to the preview stylesheet. */
   :root{
     --ink:#15181d; --ink-2:#1e232b; --red:#e63329; --red-dark:#c2241c;
     --paper:#ffffff; --mist:#f4f5f7; --line:#e6e8ec; --muted:#5b6470;
@@ -1533,8 +1532,7 @@
   .svc-toc .btn{width:100%;margin-top:16px}
   .svc-sec{scroll-margin-top:104px;padding:40px 0;border-bottom:1px solid var(--line)}
   .svc-sec:first-child{padding-top:4px}
-  .svc-sec .sec-no{display:inline-block;font-family:"Cairo";font-weight:900;color:var(--red);background:#fdeceb;border-radius:999px;padding:2px 14px;font-size:.9rem}
-  .svc-sec h2{font-size:1.68rem;font-weight:900;margin:14px 0 16px;max-width:26em}
+  .svc-sec h2{font-size:1.68rem;font-weight:900;margin:0 0 16px;max-width:26em}
   .svc-sec p{color:#3c434e;font-size:1.06rem;margin-bottom:14px;max-width:47em}
   .svc-sec p.lead-p{font-size:1.16rem;color:var(--ink);font-weight:500}
   .check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0 8px}
@@ -1543,7 +1541,6 @@
   .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:20px}
   .mini-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;scroll-margin-top:104px;transition:transform .25s,box-shadow .25s,border-color .25s}
   .mini-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#f3c4c1}
-  .mini-card .sec-no{margin-bottom:14px}
   .mini-card h3{font-size:1.24rem;font-weight:900;margin-bottom:10px}
   .mini-card p{color:var(--muted);font-size:1rem;margin:0}
   .svc-sec .mini-grid{margin:22px 0 8px}
