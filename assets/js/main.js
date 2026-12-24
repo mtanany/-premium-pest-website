@@ -1,4 +1,4 @@
-// Premium Pest website export 20261224-172651 — identical to the preview behavior (exclusive FAQ accordion + live counter on every page).
+// Premium Pest website export 20261224-173236 — identical to the preview behavior (exclusive FAQ accordion + live counter on every page).
 "use strict";
 var __tunnel={setStyle:function(el,prop,val){if(prop.indexOf("--")===0)el.style.setProperty(prop,val);else el.style[prop]=val;},setAttr:function(el,name,val){el.setAttribute(name,val);}};
 (function initHeader(){
@@ -688,6 +688,45 @@ var __tunnel={setStyle:function(el,prop,val){if(prop.indexOf("--")===0)el.style.
   });
 })();
 (function initArticle(){
+  /* Interactive checklist: ticking steps updates the progress
+     counter and bar (local only, nothing stored). */
+  var checklist=document.querySelector(".article__checklist");
+  if(checklist){
+    var boxes=Array.prototype.slice.call(checklist.querySelectorAll("input[type='checkbox']"));
+    var count=checklist.querySelector(".checklist-count");
+    var bar=checklist.querySelector(".checklist-bar i");
+    var tpl=count?count.textContent:"";
+    function syncChecklist(){
+      var done=boxes.filter(function(b){ return b.checked; }).length;
+      boxes.forEach(function(b){
+        var li=b.closest?b.closest("li"):null;
+        if(li) li.classList.toggle("done",b.checked);
+      });
+      if(bar) bar.style.width=(boxes.length?Math.round(done/boxes.length*100):0)+"%";
+      if(count) count.textContent=tpl.replace(/\d+/,String(done));
+    }
+    boxes.forEach(function(b){ b.addEventListener("change",syncChecklist); });
+    syncChecklist();
+  }
+  /* Star rating: local visual feedback with a thank-you note; in
+     the theme, post the chosen value to the rating endpoint. */
+  var rating=document.querySelector(".article__rating");
+  if(rating){
+    var stars=Array.prototype.slice.call(rating.querySelectorAll("[data-rating]"));
+    var thanks=rating.querySelector(".rating-thanks");
+    var thanksText=document.documentElement.lang==="en"?"Thanks for your rating!":"شكراً لتقييمك!";
+    stars.forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var v=parseInt(btn.getAttribute("data-rating"),10)||0;
+        stars.forEach(function(b,i){
+          var on=i<v;
+          b.classList.toggle("on",on);
+          b.setAttribute("aria-pressed",on?"true":"false");
+        });
+        if(thanks) thanks.textContent=thanksText;
+      });
+    });
+  }
   var toc=document.querySelector(".article__toc");
   if(!toc) return;
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;

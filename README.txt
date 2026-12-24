@@ -1,7 +1,7 @@
 Premium Pest Control — Website (Arabic & English)
 ==================================================
-Export version: 20261224-172651 (download date and time)
-Every page loads style.css and main.js with ?v=20261224-172651 so browsers
+Export version: 20261224-173236 (download date and time)
+Every page loads style.css and main.js with ?v=20261224-173236 so browsers
 and hosting caches always fetch this export's files, never an older
 copy saved under the same name. If the site still looks like an older
 version, check that the ZIP file name ends with this same stamp.
@@ -167,6 +167,48 @@ Multilingual (ar/en):
   here shows the exact URL pairs to reproduce). Keep RTL for Arabic
   (dir=rtl) and LTR for English; style.css already handles both via
   logical properties (inset-inline-start etc.).
+
+ARTICLE TEMPLATE — SEO FIELDS (ar/article.html, en/article.html)
+----------------------------------------------------------------
+The single-article template implements the SEO checklist: one H1
+(article title, no company name), breadcrumb Home / Expert Advice /
+category / title, E-E-A-T byline (author, publish date, last
+update, technical reviewer, reading time computed from the real
+word count at 200 wpm), WebP cover with explicit width/height,
+fixed aspect ratio (no CLS) and fetchpriority=high (all other
+images lazy), quick-summary box + 'when do you need this service'
+box after the intro, interactive table of contents (sidebar on
+desktop, collapsible on mobile, scrollspy), strict H2/H3 order,
+comparison/decision table, expert callout, mini case study,
+interactive checklist with progress counter, contextual WhatsApp
+CTA mid-article, final call/WhatsApp CTA whose prefilled wa.me
+message carries the article title, author box, editorial note,
+star rating, and JSON-LD (BlogPosting + FAQPage parsed from the
+article's own FAQ section + BreadcrumbList) in the page head.
+
+DEMO CONTENT — replace with real data in the theme:
+  Author name/role/bio/photo, technical reviewer, last-updated
+  date, the LinkedIn link (placeholder '#' here; never emitted
+  into schema sameAs), and the mini case study with its numbers
+  are realistic DEMO values so the template presents complete.
+  Swap them for the real author profile, reviewer, modified date,
+  real LinkedIn URL and a real case study before publishing.
+
+Theme fields to wire up (single.php):
+  the_title() -> H1; category archive link -> breadcrumb crumb;
+  author profile (name, role, bio, photo, LinkedIn) -> byline +
+  author box + BlogPosting author; get_the_date() /
+  get_the_modified_date() -> publish/update dates; reviewer
+  custom field -> technical reviewer line + reviewedBy;
+  featured image (WebP, width/height, fetchpriority) -> cover;
+  summary / when-you-need-it / checklist / callout / decision
+  table / case study -> post content blocks or custom fields
+  (repeater) per article; FAQ section -> FAQPage schema generated
+  from the same Q&A shown on the page; table of contents built
+  automatically from the H2s in the_content() (each H2 gets an
+  id); WhatsApp CTAs use wa.me with the article title prefilled;
+  star rating posts to the rating endpoint (local visual only in
+  this static build); checklist stays client-side, nothing stored.
 
 CONTACT
 -------
