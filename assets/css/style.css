@@ -1,4 +1,5 @@
-/* Premium Pest website export 20261224-160707 — identical to the preview stylesheet. */
+/* Premium Pest website export 20261224-161416 — identical to the preview stylesheet. */
+
   :root{
     --ink:#15181d; --ink-2:#1e232b; --red:#e63329; --red-dark:#c2241c;
     --paper:#ffffff; --mist:#f4f5f7; --line:#e6e8ec; --muted:#5b6470;
@@ -887,14 +888,32 @@
   .split h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;margin-bottom:16px}
   .split .lead-p{color:var(--muted);font-size:1.06rem;margin-bottom:24px}
 
-  /* articles */
+  /* blog archive (Expert Advice): one .post-card per article, ready to
+     become the WordPress Loop — featured image on top (.post-card__thumb),
+     then category, title and read-more link in .post-card__body. */
   .articles{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  .article{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
-  .article:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-  .article .tag{align-self:flex-start;background:#fdeceb;color:var(--red);font-family:"Cairo";font-weight:800;font-size:.82rem;border-radius:999px;padding:3px 13px}
-  .article h3{font-size:1.15rem;font-weight:800;flex:1}
-  .article .go{display:inline-flex;align-items:center;gap:8px;font-family:"Cairo";font-weight:800;color:var(--red);min-height:44px}
-  .article .go svg{width:18px;height:18px}
+  .post-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+  .post-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .post-card__thumb{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--mist)}
+  .post-card__image{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+  .post-card:hover .post-card__image{transform:scale(1.05)}
+  .post-card:nth-child(3n+2) .post-card__image{object-position:center 42%}
+  .post-card:nth-child(3n) .post-card__image{object-position:center 58%}
+  .post-card .post-card__thumb--top .post-card__image{object-position:center 22%}
+  .post-card__body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .post-card__category{align-self:flex-start;background:#fdeceb;color:var(--red);font-family:"Cairo";font-weight:800;font-size:.8rem;border-radius:999px;padding:3px 13px}
+  .post-card__title{font-size:1.12rem;font-weight:800;line-height:1.55;flex:1}
+  .post-card__title a{transition:color .2s}
+  .post-card__title a:hover{color:var(--red)}
+  .post-card__more{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:"Cairo";font-weight:800;color:var(--red);min-height:44px}
+  .post-card__more svg{width:18px;height:18px}
+  .post-card a:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:6px}
+  .post-card__thumb:focus-visible{outline-offset:-3px;border-radius:0}
+  @media (prefers-reduced-motion:reduce){
+    .post-card,.post-card__image{transition:none}
+    .post-card:hover{transform:none}
+    .post-card:hover .post-card__image{transform:none}
+  }
 
   /* contact: one inspection pairing in the site's language — the dark
      "contact us now" panel (dotted grid, red corner brackets, scan

@@ -1,7 +1,7 @@
 Premium Pest Control — Website (Arabic & English)
 ==================================================
-Export version: 20261224-160707 (download date and time)
-Every page loads style.css and main.js with ?v=20261224-160707 so browsers
+Export version: 20261224-161416 (download date and time)
+Every page loads style.css and main.js with ?v=20261224-161416 so browsers
 and hosting caches always fetch this export's files, never an older
 copy saved under the same name. If the site still looks like an older
 version, check that the ZIP file name ends with this same stamp.
@@ -25,7 +25,7 @@ ar/                         Arabic pages
   areas.html                Service areas
   areas/*.html              Cairo / Al Rehab / Sheikh Zayed / Fifth Settlement
   licenses.html             Licenses & safety standards (ISO 22000 / NFSA)
-  tips.html                 Expert advice articles
+  tips.html                 Expert advice / blog archive (post cards)
   faqs.html                 Frequently asked questions (footer link only)
   contact.html              Contact + free inspection form (WhatsApp)
                             + Google Map embed (6th of October City,
@@ -58,7 +58,17 @@ file and one shared JS file, so the split into a theme is mechanical:
                                     (custom post type: area) or page template
   services.html / areas.html     -> archive-service.php / archive-area.php
                                     (or page templates listing the CPT)
-  about, licenses, tips, contact, faqs,
+  ar/tips.html, en/tips.html     -> home.php / index.php (blog archive);
+                                    .blog-grid is the WordPress Loop:
+                                    one .post-card per post, featured
+                                    image (the_post_thumbnail) in
+                                    .post-card__thumb, category, title
+                                    (the_title) and read-more link.
+                                    Card images here are placeholders
+                                    reusing existing site photos; the
+                                    Loop swaps in each post's real
+                                    thumbnail.
+  about, licenses, contact, faqs,
   terms, warranty, privacy       -> page.php (generic page template)
   assets/css/style.css           -> style.css (enqueue in functions.php)
   assets/js/main.js              -> assets/js/main.js (enqueue, footer)
@@ -77,6 +87,7 @@ Suggested widget areas:
 Suggested custom fields (e.g. ACF) for editable sections:
   Hero:        hero_title, hero_text, hero_image, hero_cta_label
   Services:    service card = post title + excerpt + featured image;
+  Blog cards:  post title + category + featured image (the Loop)
                single service body = post content blocks
   Stats:       stat_1..4 value + label (450 / 3520 / 35256 / 15)
   Why Premium: repeater (title + text) + trust chips repeater
