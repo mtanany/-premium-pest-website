@@ -1,0 +1,47 @@
+Premium Pest Control — original article URLs (URL map)
+=======================================================
+Blog cards in this static build link to the demo article
+template (ar/article.html / en/article.html). When the
+WordPress theme is built, each card must link to its own
+post permalink, and every article keeps the original URL
+below exactly as published on premiumpestegy.com.
+
+Arabic articles:
+  لماذا تعود الصراصير بعد الرش؟ 6 أخطاء شائعة وكيف تمنعها
+  https://premiumpestegy.com/why-cockroaches-return-after-spraying/
+  هل رش الصراصير يضر الأطفال والحوامل؟ دليل المبيدات الآمنة بدون رائحة
+  https://premiumpestegy.com/is-cockroach-spray-safe-for-kids-pregnant/
+  أين يختبئ الصرصور في المطبخ؟ خريطة أماكن الأعشاش والبيض
+  https://premiumpestegy.com/where-do-cockroaches-hide-in-kitchen/
+  الفرق بين الصرصور الألماني والأمريكي: كيف تميز بينهما وتقضي عليهما؟
+  https://premiumpestegy.com/german-vs-american-cockroach/
+  مكافحة الصراصير في المطاعم: بروتوكول آمن ومعتمد لسلامة الغذاء في مصر
+  https://premiumpestegy.com/cockroach-control-in-restaurants/
+  كيفية التخلص من الصراصير الصغيرة في المطبخ بأمان
+  https://premiumpestegy.com/how-to-get-rid-of-small-cockroaches-in-kitchen/
+  مكافحة الصراصير بدون رش: الجل والطعوم والمصائد الآمنة في مصر
+  https://premiumpestegy.com/cockroach-control-without-spraying/
+  أسباب ظهور الصراصير في البيت حتى مع النظافة؟ 7 مصادر خفية
+  https://premiumpestegy.com/reasons-for-cockroaches-in-the-house/
+  أين يختبئ بق الفراش؟ خريطة أماكن أعشاشه في المنزل
+  https://premiumpestegy.com/where-do-bed-bugs-hide/
+
+English articles:
+  German vs. American Cockroach: How to Identify and Eliminate Both
+  https://premiumpestegy.com/en/german-vs-american-cockroach-identification/
+  Cockroach Control Without Spraying: Odorless Gel Baits in Egypt
+  https://premiumpestegy.com/en/cockroach-control-without-spraying-egypt/
+  Why Do Cockroaches Appear in a Clean House? 7 Hidden Causes
+  https://premiumpestegy.com/en/why-cockroaches-appear-in-clean-house/
+  How to Get Rid of Small Cockroaches in the Kitchen Permanently
+  https://premiumpestegy.com/en/how-to-get-rid-of-small-cockroaches-in-kitchen-2/
+  Bed Bugs vs. Carpet Beetles: How to Tell Them Apart at Home
+  https://premiumpestegy.com/en/bed-bugs-vs-carpet-beetles/
+  Bed Bug Bites vs Mosquito Bites: How to Tell the Difference
+  https://premiumpestegy.com/en/bed-bug-bites-vs-mosquito-bites/
+  What Do Bed Bugs Look Like on the Skin? Bites & Relief
+  https://premiumpestegy.com/en/what-do-bed-bugs-look-like-on-the-skin/
+  What Do Bed Bugs Look Like in a Hotel? A 5-Minute Check
+  https://premiumpestegy.com/en/what-do-bed-bugs-look-like-in-a-hotel/
+  Real Ant Extermination Cost | Fast Removal & Free Quotes
+  https://premiumpestegy.com/en/real-ant-extermination-cost-fast-removal-free-quotes/

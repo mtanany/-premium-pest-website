@@ -1,7 +1,7 @@
 Premium Pest Control — Website (Arabic & English)
 ==================================================
-Export version: 20261224-163905 (download date and time)
-Every page loads style.css and main.js with ?v=20261224-163905 so browsers
+Export version: 20261224-164413 (download date and time)
+Every page loads style.css and main.js with ?v=20261224-164413 so browsers
 and hosting caches always fetch this export's files, never an older
 copy saved under the same name. If the site still looks like an older
 version, check that the ZIP file name ends with this same stamp.
@@ -84,8 +84,17 @@ file and one shared JS file, so the split into a theme is mechanical:
                                     in .article__thumb and the_content()
                                     in .article__content, and every
                                     existing article keeps its original
-                                    URL. Blog cards keep linking to those
-                                    original article URLs.
+                                    URL. In this static build every blog
+                                    card (thumbnail, title, read-more)
+                                    and every related-article card links
+                                    to the demo template page above
+                                    (ar/article.html / en/article.html)
+                                    so navigation stays inside the
+                                    redesign; in the theme each card
+                                    links to its own post permalink
+                                    (the_permalink) instead. The
+                                    articles' original URLs are
+                                    preserved in url-map.txt.
   about, licenses, contact, faqs,
   terms, warranty, privacy       -> page.php (generic page template)
   assets/css/style.css           -> style.css (enqueue in functions.php)
