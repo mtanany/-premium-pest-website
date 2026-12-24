@@ -1,7 +1,7 @@
 Premium Pest Control — Website (Arabic & English)
 ==================================================
-Export version: 20261224-164413 (download date and time)
-Every page loads style.css and main.js with ?v=20261224-164413 so browsers
+Export version: 20261224-145509 (download date and time)
+Every page loads style.css and main.js with ?v=20261224-145509 so browsers
 and hosting caches always fetch this export's files, never an older
 copy saved under the same name. If the site still looks like an older
 version, check that the ZIP file name ends with this same stamp.
@@ -94,7 +94,28 @@ file and one shared JS file, so the split into a theme is mechanical:
                                     links to its own post permalink
                                     (the_permalink) instead. The
                                     articles' original URLs are
-                                    preserved in url-map.txt.
+                                    preserved in url-map.txt. The
+                                    article layout (.article__layout)
+                                    pairs the content column with a
+                                    sticky sidebar (.article__sidebar)
+                                    — on the left in Arabic, mirrored
+                                    in English — holding the table of
+                                    contents (.article__toc, generated
+                                    from the article H2 headings; in
+                                    the theme build it automatically
+                                    from the H2s in the_content(),
+                                    each H2 carrying the id its
+                                    contents item links to) and the
+                                    Talk to an Expert CTA card
+                                    (.article__expert: WhatsApp +
+                                    call). A WhatsApp CTA
+                                    (.article__inline-cta) also sits
+                                    inside the article body after the
+                                    second section, before the dark
+                                    closing CTA panel (.article__cta).
+                                    On phones the contents collapses
+                                    above the article and the expert
+                                    card moves below it.
   about, licenses, contact, faqs,
   terms, warranty, privacy       -> page.php (generic page template)
   assets/css/style.css           -> style.css (enqueue in functions.php)

@@ -1,4 +1,4 @@
-// Premium Pest website export 20261224-164413 — identical to the preview behavior (exclusive FAQ accordion + live counter on every page).
+// Premium Pest website export 20261224-145509 — identical to the preview behavior (exclusive FAQ accordion + live counter on every page).
 "use strict";
 var __tunnel={setStyle:function(el,prop,val){if(prop.indexOf("--")===0)el.style.setProperty(prop,val);else el.style[prop]=val;},setAttr:function(el,name,val){el.setAttribute(name,val);}};
 (function initHeader(){
@@ -661,6 +661,52 @@ var __tunnel={setStyle:function(el,prop,val){if(prop.indexOf("--")===0)el.style.
   document.addEventListener("focusout",function(e){
     if(isField(e.target)){ formFocus=false; update(); }
   });
+})();
+(function initArticle(){
+  var toc=document.querySelector(".article__toc");
+  if(!toc) return;
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var narrow=window.matchMedia&&window.matchMedia("(max-width: 1020px)");
+  if(narrow&&narrow.matches) toc.removeAttribute("open");
+  var links=Array.prototype.slice.call(toc.querySelectorAll("a[href^='#']"));
+  var byId={};
+  links.forEach(function(a){ byId[a.getAttribute("href").slice(1)]=a; });
+  function setActive(id){
+    links.forEach(function(a){
+      var on=a===byId[id];
+      a.classList.toggle("is-active",on);
+      if(on) a.setAttribute("aria-current","true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+  links.forEach(function(a){
+    a.addEventListener("click",function(e){
+      var target=document.getElementById(a.getAttribute("href").slice(1));
+      if(!target) return;
+      e.preventDefault();
+      setActive(target.id);
+      /* close first on narrow screens: collapsing the contents
+         shifts the article up, so scroll after the layout settles */
+      if(narrow&&narrow.matches) toc.removeAttribute("open");
+      requestAnimationFrame(function(){
+        target.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+      });
+    });
+  });
+  var heads=links.map(function(a){
+    return document.getElementById(a.getAttribute("href").slice(1));
+  }).filter(Boolean);
+  var ticking=false;
+  function spy(){
+    ticking=false;
+    var line=window.innerHeight*0.4, current=heads[0];
+    heads.forEach(function(h){ if(h.getBoundingClientRect().top<=line) current=h; });
+    if(current) setActive(current.id);
+  }
+  window.addEventListener("scroll",function(){
+    if(!ticking){ ticking=true; requestAnimationFrame(spy); }
+  },{passive:true});
+  spy();
 })();
 var form=document.getElementById("contactForm");
 if(form){form.addEventListener("submit",function(e){e.preventDefault();

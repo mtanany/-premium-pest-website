@@ -1,4 +1,4 @@
-/* Premium Pest website export 20261224-164413 — identical to the preview stylesheet. */
+/* Premium Pest website export 20261224-145509 — identical to the preview stylesheet. */
 
   :root{
     --ink:#15181d; --ink-2:#1e232b; --red:#e63329; --red-dark:#c2241c;
@@ -941,14 +941,80 @@
   .article__date svg{width:18px;height:18px;color:#ff8a83}
   .article-hero h1{max-width:24em}
   .article-sec{padding-top:56px}
-  .article__thumb{max-width:980px;margin:0 auto 52px;aspect-ratio:16/9;border-radius:24px;
+  .article__thumb{margin:0 0 52px;aspect-ratio:16/9;max-height:560px;border-radius:24px;
     overflow:hidden;background:var(--mist);box-shadow:var(--shadow)}
   .article__thumb img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
-  .article__content{max-width:780px;margin:0 auto;font-size:1.08rem;line-height:1.95;color:#333a44}
+  /* reading layout: content column + sidebar (table of contents and
+     the expert CTA card). Grid columns follow the writing direction,
+     so in Arabic the content sits on the right and the sidebar on
+     the left, and English mirrors it (sidebar on the right) with no
+     extra rules. The sidebar sticks while the article scrolls. */
+  .article__layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:52px;align-items:start;
+    grid-template-areas:"content sidebar"}
+  .article__content{grid-area:content;max-width:780px;font-size:1.08rem;line-height:1.95;color:#333a44}
+  .article__sidebar{grid-area:sidebar;position:sticky;top:96px;display:grid;gap:20px;
+    max-height:calc(100dvh - 120px);overflow-y:auto;scrollbar-width:none;
+    padding:4px 6px 10px;margin:-4px -6px -10px}
+  .article__sidebar::-webkit-scrollbar{display:none}
+  /* table of contents: generated from the article H2s (in the theme,
+     build it from the_content() headings); a native details so it
+     collapses on phones, open by default on desktop */
+  .article__toc{margin:0;border-radius:20px}
+  .article__toc summary{padding:18px 22px;font-size:1.02rem}
+  .article__toc summary .toc-title{display:inline-flex;align-items:center;gap:12px}
+  .article__toc summary .toc-title::before{content:"";width:26px;height:4px;border-radius:4px;
+    background:linear-gradient(90deg,#ff5a50,var(--red))}
+  .article__toc nav{padding:2px 12px 14px}
+  .article__toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:toc}
+  .article__toc a{display:flex;align-items:flex-start;gap:11px;padding:9px 12px;border-radius:12px;
+    font-weight:600;font-size:.97rem;line-height:1.6;color:#3c434e;min-height:44px;
+    transition:background .25s,color .25s}
+  .article__toc a::before{counter-increment:toc;content:counter(toc,decimal-leading-zero);
+    font-family:"Cairo";font-weight:900;font-size:.8rem;color:var(--red);background:#fdeceb;
+    border-radius:999px;padding:1px 8px;margin-top:3px;flex-shrink:0;direction:ltr;
+    transition:background .25s,color .25s}
+  .article__toc a:hover{background:var(--mist);color:var(--ink)}
+  .article__toc a.is-active{background:#fdeceb;color:var(--red-dark);font-weight:800}
+  .article__toc a.is-active::before{background:var(--red);color:#fff}
+  .article__toc a:focus-visible{outline:3px solid rgba(230,51,41,.55);outline-offset:2px}
+  /* expert CTA card under the contents: the dark inspection panel in
+     miniature, WhatsApp first, call second */
+  .article__expert{position:relative;overflow:hidden;color:#fff;border-radius:20px;
+    padding:26px 24px;background:linear-gradient(150deg,#1d222b,#12151a 60%,#171b22);
+    box-shadow:0 22px 44px rgba(21,24,29,.18)}
+  .article__expert::before{content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:20px 20px;
+    -webkit-mask-image:radial-gradient(90% 80% at 50% 0%,#000 20%,transparent 100%);
+    mask-image:radial-gradient(90% 80% at 50% 0%,#000 20%,transparent 100%)}
+  .article__expert>*{position:relative;z-index:1}
+  .article__expert .expert-ic{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(230,51,41,.16);border:1px solid rgba(230,51,41,.5);color:#ff8a83;margin-bottom:16px}
+  .article__expert .expert-ic svg{width:25px;height:25px}
+  .article__expert h2{font-size:1.32rem;font-weight:900;margin-bottom:10px}
+  .article__expert p{color:#c7ced8;font-size:.98rem;line-height:1.8}
+  .article__expert .links{display:grid;gap:10px;margin-top:20px}
+  .article__expert .btn{width:100%}
+  .btn-wa{background:linear-gradient(145deg,#25c05e,var(--green) 55%,#178a44);color:#fff;
+    box-shadow:0 12px 26px rgba(23,138,68,.30)}
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(23,138,68,.38)}
+  /* in-article WhatsApp CTA: a quiet green-tinted break between
+     sections, distinct from the dark closing panel */
+  .article__inline-cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;
+    margin:38px 0;padding:26px 28px;border-radius:20px;background:#eef8f1;
+    border:1px solid #cdeeda;line-height:1.7}
+  .article__inline-cta .inline-ic{width:54px;height:54px;border-radius:50%;flex-shrink:0;
+    display:grid;place-items:center;background:var(--green);color:#fff;
+    box-shadow:0 12px 24px rgba(23,138,68,.30)}
+  .article__inline-cta .inline-ic svg{width:28px;height:28px}
+  .article__inline-cta .inline-tx{flex:1 1 260px;min-width:0}
+  .article__inline-cta .inline-title{font-family:"Cairo";font-weight:900;font-size:1.18rem;
+    color:var(--ink);margin-bottom:4px}
+  .article__inline-cta p{color:#3c434e;font-size:.99rem;margin:0}
+  .article__content .article__inline-cta p{margin-bottom:0}
   .article__content p{margin-bottom:18px}
   .article__content strong{color:var(--ink)}
   .article__content h2{font-size:clamp(1.45rem,2.6vw,1.75rem);font-weight:900;color:var(--ink);
-    margin:46px 0 16px;line-height:1.45}
+    margin:46px 0 16px;line-height:1.45;scroll-margin-top:112px}
   .article__content h2::before{content:"";display:block;width:44px;height:4px;border-radius:4px;
     margin-bottom:14px;background:linear-gradient(90deg,#ff5a50,var(--red))}
   .article__content h3{font-size:1.24rem;font-weight:900;color:var(--ink);margin:32px 0 10px;line-height:1.5}
@@ -963,7 +1029,7 @@
     text-align:start;padding:15px 18px}
   .article__content td{padding:14px 18px;vertical-align:top;border-top:1px solid var(--line)}
   .article__content tbody tr:nth-child(even) td{background:var(--mist)}
-  .article__cta{max-width:980px;margin:60px auto 0;position:relative;overflow:hidden;color:#fff;
+  .article__cta{margin:64px 0 0;position:relative;overflow:hidden;color:#fff;
     border-radius:28px;padding:44px;background:linear-gradient(140deg,#1d222b,#12151a 58%,#171b22);
     box-shadow:0 26px 54px rgba(21,24,29,.20)}
   .article__cta::before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -975,6 +1041,18 @@
   .article__cta p{color:#c7ced8;max-width:44em;margin-bottom:12px}
   .article__cta .links{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
   .related-sec .sec-head{margin-bottom:44px}
+  /* phones/tablets: one column — contents (collapsible, closed by
+     default via JS) above the article, expert card compact below it;
+     the sidebar wrapper dissolves so its cards join the layout grid */
+  @media (max-width:1020px){
+    .article__layout{grid-template-columns:minmax(0,1fr);gap:30px;
+      grid-template-areas:"toc" "content" "expert"}
+    .article__sidebar{display:contents}
+    .article__toc{grid-area:toc}
+    .article__expert{grid-area:expert}
+    .article__content{max-width:none}
+    .article__expert .links{grid-template-columns:1fr 1fr}
+  }
   @media (max-width:820px){
     .article-sec{padding-top:40px}
     .article__thumb{margin-bottom:40px;border-radius:18px}
@@ -993,6 +1071,15 @@
   @media (max-width:560px){
     .article__content{font-size:1.04rem}
     .article__cta .links .btn{flex:1 1 100%}
+    .article__thumb{margin-bottom:36px}
+    .article__expert{padding:22px 20px}
+    .article__expert .links{grid-template-columns:1fr}
+    .article__inline-cta{padding:22px 20px;margin:32px 0}
+    .article__inline-cta .btn{flex:1 1 100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .article__toc a,.article__toc a::before,.btn-wa{transition:none}
+    .btn-wa:hover{transform:none}
   }
 
   /* contact: one inspection pairing in the site's language — the dark
