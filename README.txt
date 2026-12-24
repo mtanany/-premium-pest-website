@@ -1,7 +1,7 @@
 Premium Pest Control — Website (Arabic & English)
 ==================================================
-Export version: 20261224-145509 (download date and time)
-Every page loads style.css and main.js with ?v=20261224-145509 so browsers
+Export version: 20261224-150121 (download date and time)
+Every page loads style.css and main.js with ?v=20261224-150121 so browsers
 and hosting caches always fetch this export's files, never an older
 copy saved under the same name. If the site still looks like an older
 version, check that the ZIP file name ends with this same stamp.
@@ -99,7 +99,13 @@ file and one shared JS file, so the split into a theme is mechanical:
                                     pairs the content column with a
                                     sticky sidebar (.article__sidebar)
                                     — on the left in Arabic, mirrored
-                                    in English — holding the table of
+                                    in English, and never scrolling
+                                    inside itself: when it is taller
+                                    than the viewport, initArticle
+                                    sets its sticky top negative so
+                                    it travels with the page until
+                                    the expert card is fully in view,
+                                    then sticks — holding the table of
                                     contents (.article__toc, generated
                                     from the article H2 headings; in
                                     the theme build it automatically

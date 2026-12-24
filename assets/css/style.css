@@ -1,4 +1,4 @@
-/* Premium Pest website export 20261224-145509 — identical to the preview stylesheet. */
+/* Premium Pest website export 20261224-150121 — identical to the preview stylesheet. */
 
   :root{
     --ink:#15181d; --ink-2:#1e232b; --red:#e63329; --red-dark:#c2241c;
@@ -948,26 +948,28 @@
      the expert CTA card). Grid columns follow the writing direction,
      so in Arabic the content sits on the right and the sidebar on
      the left, and English mirrors it (sidebar on the right) with no
-     extra rules. The sidebar sticks while the article scrolls. */
+     extra rules. The sidebar sticks while the article scrolls and
+     never scrolls inside itself: when it is taller than the viewport
+     (a long contents list plus the expert card), initArticle sets
+     --sidebar-top negative so the sidebar travels with the page
+     until the expert card is fully in view, then sticks there. */
   .article__layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:52px;align-items:start;
     grid-template-areas:"content sidebar"}
   .article__content{grid-area:content;max-width:780px;font-size:1.08rem;line-height:1.95;color:#333a44}
-  .article__sidebar{grid-area:sidebar;position:sticky;top:96px;display:grid;gap:20px;
-    max-height:calc(100dvh - 120px);overflow-y:auto;scrollbar-width:none;
-    padding:4px 6px 10px;margin:-4px -6px -10px}
-  .article__sidebar::-webkit-scrollbar{display:none}
+  .article__sidebar{grid-area:sidebar;position:sticky;top:var(--sidebar-top,96px);
+    display:grid;gap:16px;align-self:start}
   /* table of contents: generated from the article H2s (in the theme,
      build it from the_content() headings); a native details so it
      collapses on phones, open by default on desktop */
   .article__toc{margin:0;border-radius:20px}
-  .article__toc summary{padding:18px 22px;font-size:1.02rem}
+  .article__toc summary{padding:16px 22px;font-size:1.02rem}
   .article__toc summary .toc-title{display:inline-flex;align-items:center;gap:12px}
   .article__toc summary .toc-title::before{content:"";width:26px;height:4px;border-radius:4px;
     background:linear-gradient(90deg,#ff5a50,var(--red))}
-  .article__toc nav{padding:2px 12px 14px}
+  .article__toc nav{padding:0 12px 12px}
   .article__toc ol{list-style:none;margin:0;padding:0;display:grid;gap:2px;counter-reset:toc}
-  .article__toc a{display:flex;align-items:flex-start;gap:11px;padding:9px 12px;border-radius:12px;
-    font-weight:600;font-size:.97rem;line-height:1.6;color:#3c434e;min-height:44px;
+  .article__toc a{display:flex;align-items:flex-start;gap:11px;padding:7px 12px;border-radius:12px;
+    font-weight:600;font-size:.97rem;line-height:1.55;color:#3c434e;min-height:42px;
     transition:background .25s,color .25s}
   .article__toc a::before{counter-increment:toc;content:counter(toc,decimal-leading-zero);
     font-family:"Cairo";font-weight:900;font-size:.8rem;color:var(--red);background:#fdeceb;
@@ -980,7 +982,7 @@
   /* expert CTA card under the contents: the dark inspection panel in
      miniature, WhatsApp first, call second */
   .article__expert{position:relative;overflow:hidden;color:#fff;border-radius:20px;
-    padding:26px 24px;background:linear-gradient(150deg,#1d222b,#12151a 60%,#171b22);
+    padding:24px;background:linear-gradient(150deg,#1d222b,#12151a 60%,#171b22);
     box-shadow:0 22px 44px rgba(21,24,29,.18)}
   .article__expert::before{content:"";position:absolute;inset:0;pointer-events:none;
     background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:20px 20px;

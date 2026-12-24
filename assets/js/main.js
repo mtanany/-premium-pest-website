@@ -1,4 +1,4 @@
-// Premium Pest website export 20261224-145509 — identical to the preview behavior (exclusive FAQ accordion + live counter on every page).
+// Premium Pest website export 20261224-150121 — identical to the preview behavior (exclusive FAQ accordion + live counter on every page).
 "use strict";
 var __tunnel={setStyle:function(el,prop,val){if(prop.indexOf("--")===0)el.style.setProperty(prop,val);else el.style[prop]=val;},setAttr:function(el,name,val){el.setAttribute(name,val);}};
 (function initHeader(){
@@ -668,6 +668,19 @@ var __tunnel={setStyle:function(el,prop,val){if(prop.indexOf("--")===0)el.style.
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var narrow=window.matchMedia&&window.matchMedia("(max-width: 1020px)");
   if(narrow&&narrow.matches) toc.removeAttribute("open");
+  var sidebar=document.querySelector(".article__sidebar");
+  function fitSidebar(){
+    if(!sidebar||!document.contains(sidebar)) return;
+    /* on narrow screens the wrapper is display:contents (height 0)
+       and the sticky top is moot; the formula still yields 96px */
+    var top=Math.min(96,window.innerHeight-sidebar.offsetHeight-24);
+    sidebar.style.setProperty("--sidebar-top",top+"px");
+  }
+  fitSidebar();
+  window.addEventListener("resize",fitSidebar);
+  window.addEventListener("load",fitSidebar);
+  toc.addEventListener("toggle",fitSidebar);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitSidebar);
   var links=Array.prototype.slice.call(toc.querySelectorAll("a[href^='#']"));
   var byId={};
   links.forEach(function(a){ byId[a.getAttribute("href").slice(1)]=a; });
