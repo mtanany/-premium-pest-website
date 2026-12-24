@@ -1,4 +1,4 @@
-/* Premium Pest website export 20261224-101110 — identical to the preview stylesheet. */
+/* Premium Pest website export 20261224-160039 — identical to the preview stylesheet. */
 
   :root{
     --ink:#15181d; --ink-2:#1e232b; --red:#e63329; --red-dark:#c2241c;
@@ -1546,6 +1546,15 @@
   .mini-card .sec-no{margin-bottom:14px}
   .mini-card h3{font-size:1.24rem;font-weight:900;margin-bottom:10px}
   .mini-card p{color:var(--muted);font-size:1rem;margin:0}
+  .svc-sec .mini-grid{margin:22px 0 8px}
+  .mini-card .card-check{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e8f6ee;color:var(--green);margin-bottom:14px}
+  .mini-card .card-check svg{width:20px;height:20px}
+  .steps-grid{list-style:none;margin:22px 0 8px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:20px;counter-reset:step}
+  .step-card{background:var(--mist);border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .step-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#f3c4c1}
+  .step-card .step-no{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;font-family:"Cairo";font-weight:900;font-size:1.15rem;margin-bottom:16px}
+  .step-card h3{font-size:1.18rem;font-weight:900;margin-bottom:10px}
+  .step-card p{color:var(--muted);font-size:1rem;margin:0}
   .svc-sec details{margin-bottom:12px}
   .svc-cta{margin-top:40px;background:var(--ink);color:#fff;border-radius:24px;padding:38px;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
   .svc-cta h2{font-size:1.5rem;font-weight:900;margin:0;max-width:20em}
