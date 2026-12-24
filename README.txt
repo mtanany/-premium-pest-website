@@ -1,7 +1,7 @@
 Premium Pest Control — Website (Arabic & English)
 ==================================================
-Export version: 20261224-162116 (download date and time)
-Every page loads style.css and main.js with ?v=20261224-162116 so browsers
+Export version: 20261224-162739 (download date and time)
+Every page loads style.css and main.js with ?v=20261224-162739 so browsers
 and hosting caches always fetch this export's files, never an older
 copy saved under the same name. If the site still looks like an older
 version, check that the ZIP file name ends with this same stamp.
