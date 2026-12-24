@@ -1,7 +1,7 @@
 Premium Pest Control — Website (Arabic & English)
 ==================================================
-Export version: 20261224-162739 (download date and time)
-Every page loads style.css and main.js with ?v=20261224-162739 so browsers
+Export version: 20261224-163905 (download date and time)
+Every page loads style.css and main.js with ?v=20261224-163905 so browsers
 and hosting caches always fetch this export's files, never an older
 copy saved under the same name. If the site still looks like an older
 version, check that the ZIP file name ends with this same stamp.
@@ -26,6 +26,9 @@ ar/                         Arabic pages
   areas/*.html              Cairo / Al Rehab / Sheikh Zayed / Fifth Settlement
   licenses.html             Licenses & safety standards (ISO 22000 / NFSA)
   tips.html                 Expert advice / blog archive (post cards)
+  article.html              Single-article TEMPLATE demo (one real
+                            published article per language, verbatim)
+                            — not a new live page; see note below
   faqs.html                 Frequently asked questions (footer link only)
   contact.html              Contact + free inspection form (WhatsApp)
                             + Google Map embed (6th of October City,
@@ -68,6 +71,21 @@ file and one shared JS file, so the split into a theme is mechanical:
                                     reusing existing site photos; the
                                     Loop swaps in each post's real
                                     thumbnail.
+  ar/article.html, en/article.html
+                                 -> single.php (single article template).
+                                    DEMO PAGES ONLY: each shows one real
+                                    published article verbatim so the
+                                    template can be reviewed on realistic
+                                    content. They are not new pages for
+                                    the live site — in the theme the
+                                    Loop supplies the_title() in
+                                    .article__title, category + date in
+                                    .article__meta, the_post_thumbnail()
+                                    in .article__thumb and the_content()
+                                    in .article__content, and every
+                                    existing article keeps its original
+                                    URL. Blog cards keep linking to those
+                                    original article URLs.
   about, licenses, contact, faqs,
   terms, warranty, privacy       -> page.php (generic page template)
   assets/css/style.css           -> style.css (enqueue in functions.php)
@@ -88,6 +106,7 @@ Suggested custom fields (e.g. ACF) for editable sections:
   Hero:        hero_title, hero_text, hero_image, hero_cta_label
   Services:    service card = post title + excerpt + featured image;
   Blog cards:  post title + category + featured image (the Loop)
+  Single post: title + category/date meta + featured image + content
                single service body = post content blocks
   Stats:       stat_1..4 value + label (450 / 3520 / 35256 / 15)
   Why Premium: repeater (title + text) + trust chips repeater

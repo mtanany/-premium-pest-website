@@ -31,6 +31,11 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/tips.html" />
   </url>
   <url>
+    <loc>https://premiumpestegy.com/ar/article.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/article.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/article.html" />
+  </url>
+  <url>
     <loc>https://premiumpestegy.com/ar/contact.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/contact.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/contact.html" />
@@ -139,6 +144,11 @@
     <loc>https://premiumpestegy.com/en/tips.html</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/tips.html" />
     <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/tips.html" />
+  </url>
+  <url>
+    <loc>https://premiumpestegy.com/en/article.html</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://premiumpestegy.com/ar/article.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://premiumpestegy.com/en/article.html" />
   </url>
   <url>
     <loc>https://premiumpestegy.com/en/contact.html</loc>
